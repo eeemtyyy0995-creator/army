@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حَزم - منصة أمنية رقمية للعسكريين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #0a0a0a;
+      --card-bg: #141414;
+      --card-bg-elevated: #1b1b1b;
+      --border-color: #242424;
+      --border-light: #333333;
+      --text-primary: #ffffff;
+      --text-secondary: #8e8e93;
+      --text-muted: #636366;
+      --green-accent: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --blue-accent: #2563eb;
+      --blue-hover: #1d4ed8;
+      --amber-accent: #f59e0b;
+      --red-accent: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --red-border: rgba(239, 68, 68, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background-color: var(--bg-black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #181818;
+      border-right: 1px solid #181818;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 16px 16px 92px 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Login Screen */
+    #screen-login {
+      justify-content: space-between;
+      padding: 40px 20px 28px 20px;
+      text-align: center;
+    }
+
+    .login-top {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .shield-box {
+      width: 84px;
+      height: 84px;
+      background: #141414;
+      border: 1px solid #262626;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .app-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .app-subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .login-features {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 6px 16px;
+      margin: 28px 0;
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 0;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .feature-row:first-child {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nafath-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nafath-btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    .login-disclaimer {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .login-footer {
+      font-size: 12px;
+      color: #52525b;
+      font-family: 'JetBrains Mono', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 18px 0;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .e2e-pill-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .e2e-pill-btn:active {
+      background: #222;
+    }
+
+    /* Greeting */
+    .greeting-block {
+      margin-bottom: 18px;
+    }
+
+    .greeting-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .commander-name {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .commander-unit {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Main Action Cards */
+    .main-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .nav-feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .nav-feature-card:active {
+      border-color: #444;
+      background: #181818;
+    }
+
+    .feature-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Section Title */
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .page-header {
+      margin-bottom: 18px;
+      padding-top: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Operation List Items */
+    .op-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .op-item-compact {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .op-item-compact:active, .op-item-detailed:active {
+      background: #191919;
+    }
+
+    .op-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .op-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .badge-active {
+      background: var(--green-bg);
+      color: var(--green-accent);
+      border: 1px solid var(--green-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', sans-serif;
+    }
+
+    .badge-completed {
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Detailed Operation Card */
+    .op-item-detailed {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+    }
+
+    .op-detailed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .op-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .op-detailed-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #1f1f1f;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .op-meta-tag {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Sub-header with back button */
+    .sub-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0 16px 0;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    .back-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sub-top-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* Operation Detail Screen */
+    .detail-hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .detail-hero-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .info-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .info-row-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-row-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .info-row-value {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-primary-blue {
+      width: 100%;
+      background: var(--blue-accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary-green {
+      width: 100%;
+      background: var(--green-accent);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Messages Screen */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-tab {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-tab.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .msg-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .msg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .msg-sender {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .msg-time {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .msg-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .tag-ai {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber-accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .tag-e2e {
+      background: var(--green-bg);
+      color: var(--green-accent);
+      border: 1px solid var(--green-border);
+    }
+
+    .tag-order {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .msg-body {
+      font-size: 13.5px;
+      color: #e5e7eb;
+      line-height: 1.5;
+    }
+
+    .msg-cipher-preview {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #9ca3af;
+      background: #0d0d0d;
+      border: 1px solid #222;
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+      margin-top: 6px;
+    }
+
+    .mini-decrypt-btn {
+      margin-top: 8px;
+      background: #1f1f1f;
+      border: 1px solid #333;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Profile Screen */
+    .profile-hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .avatar-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #202020;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .perm-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      font-size: 13.5px;
+      color: #e5e7eb;
+    }
+
+    .perm-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      flex-shrink: 0;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-accent);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* E2E Demo Screen */
+    .e2e-banner {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .e2e-banner-text {
+      font-size: 13px;
+      color: #34d399;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .e2e-step-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .e2e-step-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .e2e-textarea {
+      width: 100%;
+      min-height: 84px;
+      background: #1c1c1c;
+      border: 1px solid #2c2c2c;
+      border-radius: 12px;
+      padding: 12px;
+      color: #ffffff;
+      font-size: 14.5px;
+      resize: none;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .e2e-textarea:focus {
+      border-color: var(--blue-accent);
+    }
+
+    .encrypt-action-btn {
+      width: 100%;
+      background: #2c2c2e;
+      color: #8e8e93;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .encrypt-action-btn.ready {
+      background: var(--blue-accent);
+      color: #ffffff;
+    }
+
+    .cipher-box {
+      background: #0b0b0b;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.55;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .server-note {
+      font-size: 12.5px;
+      color: var(--green-accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .decrypt-action-btn {
+      width: 100%;
+      background: var(--green-accent);
+      color: #052e16;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .decrypted-output-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #34d399;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 10px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .how-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .how-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .how-list li::before {
+      content: "•";
+      color: var(--text-secondary);
+      font-weight: bold;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: #0d0d0d;
+      border-top: 1px solid #1e1e1e;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 0 12px 0;
+      z-index: 50;
+    }
+
+    .bottom-nav.visible {
+      display: grid;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1f1f23;
+      border: 1px solid #3f3f46;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="toast" class="toast"></div>
+
+    <!-- 1. SCREEN: LOGIN (نفاذ) -->
+    <section id="screen-login" class="screen active">
+      <div class="login-top">
+        <div class="shield-box">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h1 class="app-title">حَزم</h1>
+        <p class="app-subtitle">منصة أمنية رقمية للعسكريين</p>
+
+        <div class="login-features" style="width: 100%;">
+          <div class="feature-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <span>تشفير من طرف إلى طرف</span>
+          </div>
+          <div class="feature-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>منصة آمنة ومشفرة</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button class="nafath-btn" onclick="loginWithNafath()">
+          <span>تسجيل الدخول عبر نفاذ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </button>
+        <p class="login-disclaimer">المنصة مخصصة فقط للعسكريين المصرح لهم</p>
+      </div>
+
+      <div class="login-footer">محمي بتشفير AES-256</div>
+    </section>
+
+    <!-- 2. SCREEN: HOME (الرئيسية) -->
+    <section id="screen-home" class="screen">
+      <div class="top-bar">
+        <div class="brand-mini">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span>حَزم</span>
+        </div>
+        <button class="e2e-pill-btn" onclick="navigateTo('e2e')">
+          <span>تجربة التشفير</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="greeting-block">
+        <div class="greeting-label">مرحبًا،</div>
+        <h2 class="commander-name">القائد عبدالسلام</h2>
+        <div class="commander-unit">قائد - الفصيل 12</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <div class="kpi-value">2</div>
+          <div class="kpi-label">تنبيهات AI</div>
+        </div>
+        <div class="kpi-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <div class="kpi-value" id="home-new-msgs">0</div>
+          <div class="kpi-label">رسائل جديدة</div>
+        </div>
+        <div class="kpi-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <div class="kpi-value">3</div>
+          <div class="kpi-label">عمليات نشطة</div>
+        </div>
+      </div>
+
+      <div class="main-cards-grid">
+        <div class="nav-feature-card" onclick="navigateTo('operations')">
+          <div class="feature-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+          </div>
+          <div class="feature-card-title">العمليات</div>
+          <div class="feature-card-desc">قائمة العمليات المكلف بها المهام اليومية والتوجيهات</div>
+        </div>
+
+        <div class="nav-feature-card" onclick="navigateTo('messages')">
+          <div class="feature-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div class="feature-card-title">الرسائل</div>
+          <div class="feature-card-desc">الرسائل المشفرة والتنبيهات التوجيهات الأمنية</div>
+        </div>
+      </div>
+
+      <h3 class="section-heading">العمليات الأخيرة</h3>
+      <div class="op-list" id="home-recent-ops"></div>
+    </section>
+
+    <!-- 3. SCREEN: OPERATIONS (العمليات) -->
+    <section id="screen-operations" class="screen">
+      <div class="page-header">
+        <h2 class="page-title">العمليات</h2>
+        <p class="page-subtitle">جميع العمليات المكلف بها</p>
+      </div>
+      <div class="op-list" id="operations-full-list"></div>
+    </section>
+
+    <!-- 4. SCREEN: OPERATION DETAIL (تفاصيل العملية) -->
+    <section id="screen-op-detail" class="screen">
+      <div class="sub-top-bar">
+        <button class="back-btn" onclick="navigateTo('operations')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+        <div class="sub-top-title">تفاصيل العملية</div>
+      </div>
+
+      <div class="detail-hero-card">
+        <div class="detail-hero-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+        </div>
+        <h3 class="op-title" id="det-title" style="font-size: 20px;">تنظيم بوابة رقم 3</h3>
+        <p class="op-sub" id="det-sub">ازدحام مرتفع - موسم الحج</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">معلومات العملية</div>
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">نوع العملية</div>
+            <div class="info-row-value" id="det-type">إدارة الحشود</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">الوحدة المكلفة</div>
+            <div class="info-row-value" id="det-unit">الفصيل 12</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">الحالة</div>
+            <div class="info-row-value" id="det-status" style="font-family: 'JetBrains Mono', sans-serif;">active</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">تاريخ الإنشاء</div>
+            <div class="info-row-value">16 جمادى الآخرة، 1447 هـ</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-primary-blue" onclick="toggleOpStatus()">تحديث الحالة</button>
+      <button class="btn-primary-green" onclick="sendOpReport()">إرسال تقرير</button>
+    </section>
+
+    <!-- 5. SCREEN: MESSAGES (الرسائل) -->
+    <section id="screen-messages" class="screen">
+      <div class="page-header">
+        <h2 class="page-title">الرسائل</h2>
+        <p class="page-subtitle">جميع الرسائل المشفرة والتنبيهات</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" onclick="filterMessages('all', this)">الكل</button>
+        <button class="filter-tab" data-filter="ai" onclick="filterMessages('ai', this)">تنبيهات AI</button>
+        <button class="filter-tab" data-filter="orders" onclick="filterMessages('orders', this)">الأوامر</button>
+        <button class="filter-tab" data-filter="encrypted" onclick="filterMessages('encrypted', this)">مشفر</button>
+      </div>
+
+      <div id="messages-container"></div>
+    </section>
+
+    <!-- 6. SCREEN: PROFILE (الملف الشخصي) -->
+    <section id="screen-profile" class="screen">
+      <div class="page-header">
+        <h2 class="page-title">الملف الشخصي</h2>
+      </div>
+
+      <div class="profile-hero">
+        <div class="avatar-circle">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 2px;">القائد عبدالسلام</h3>
+        <span style="font-size: 13px; color: var(--text-secondary);">قائد</span>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">معلومات الحساب</div>
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">القطاع</div>
+            <div class="info-row-value">القيادة المركزية</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+              <circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">الوحدة</div>
+            <div class="info-row-value">الفصيل 12</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-row-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="info-row-label">الدور</div>
+            <div class="info-row-value">مستوى قيادة متقدم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">الصلاحيات</div>
+        <div class="perm-item"><span class="perm-dot"></span><span>إرسال واستقبال رسائل مشفرة E2E</span></div>
+        <div class="perm-item"><span class="perm-dot"></span><span>اعتماد التوجيهات الرسمية</span></div>
+        <div class="perm-item"><span class="perm-dot"></span><span>إدارة مجموعات العمليات</span></div>
+        <div class="perm-item"><span class="perm-dot"></span><span>إصدار أوامر وتحذيرات</span></div>
+        <div class="perm-item"><span class="perm-dot"></span><span>استقبال تنبيهات AI الأمنية</span></div>
+        <div class="perm-item"><span class="perm-dot"></span><span>الاطلاع على التقارير الميدانية</span></div>
+      </div>
+
+      <button class="logout-btn" onclick="logout()">
+        <span>تسجيل الخروج</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- 7. SCREEN: E2E ENCRYPTION DEMO (تجربة التشفير E2E) -->
+    <section id="screen-e2e" class="screen">
+      <div class="sub-top-bar">
+        <button class="back-btn" onclick="navigateTo('home')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+        <div class="sub-top-title">تجربة التشفير E2E</div>
+      </div>
+
+      <div class="e2e-banner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" style="flex-shrink:0;">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <div class="e2e-banner-text">
+          هذه تجربة توضح كيف يعمل التشفير من طرف إلى طرف. الخادم لا يمكنه رؤية المحتوى الأصلي.
+        </div>
+      </div>
+
+      <!-- Step 1: Sender -->
+      <div class="e2e-step-card">
+        <div class="e2e-step-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>1. المرسل: اكتب رسالة</span>
+        </div>
+        <textarea id="e2e-input" class="e2e-textarea" placeholder="اكتب رسالتك هنا..." oninput="onE2EInput()"></textarea>
+        <button id="e2e-encrypt-btn" class="encrypt-action-btn" onclick="runEncryption()">
+          <span>تشفير الرسالة</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 2: Server (Hidden initially) -->
+      <div id="e2e-server-card" class="e2e-step-card" style="display: none;">
+        <div class="e2e-step-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+          <span>2. الخادم: يرى البيانات المشفرة فقط</span>
+        </div>
+        <div id="e2e-cipher-output" class="cipher-box"></div>
+        <div class="server-note">
+          <span>✓ الخادم لا يستطيع قراءة المحتوى الأصلي</span>
+        </div>
+      </div>
+
+      <!-- Step 3: Receiver (Hidden initially) -->
+      <div id="e2e-receiver-card" class="e2e-step-card" style="display: none;">
+        <div class="e2e-step-header">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>3. المستقبل: فك التشفير</span>
+        </div>
+        <button id="e2e-decrypt-btn" class="decrypt-action-btn" onclick="runDecryption()">
+          <span>فك التشفير</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+        </button>
+        <div id="e2e-decrypted-result" class="decrypted-output-box" style="display: none;"></div>
+      </div>
+
+      <!-- How E2E works -->
+      <div class="e2e-step-card">
+        <div class="info-card-title" style="font-size: 16px;">كيف يعمل التشفير E2E؟</div>
+        <ul class="how-list">
+          <li>المرسل يشفر الرسالة قبل إرسالها</li>
+          <li>الخادم يرى فقط البيانات المشفرة ولا يمكنه قراءة المحتوى</li>
+          <li>المستقبل فقط يمكنه فك التشفير باستخدام المفتاح</li>
+          <li>هذا يضمن أمان وخصوصية كاملة للرسائل</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BOTTOM TAB BAR -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-tab active" data-tab="home" onclick="navigateTo('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="nav-tab" data-tab="messages" onclick="navigateTo('messages')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>الرسائل</span>
+      </button>
+      <button class="nav-tab" data-tab="operations" onclick="navigateTo('operations')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <span>العمليات</span>
+      </button>
+      <button class="nav-tab" data-tab="profile" onclick="navigateTo('profile')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>الملف</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Operations Mock Data (matching video)
+    const operationsData = [
+      {
+        id: 1,
+        title: "تنظيم بوابة رقم 3",
+        subtitle: "ازدحام مرتفع - موسم الحج",
+        type: "إدارة الحشود",
+        unit: "الفصيل 12",
+        status: "active",
+        icon: "pin"
+      },
+      {
+        id: 2,
+        title: "تأمين المسار الشرقي",
+        subtitle: "مسار بديل للحجاج",
+        type: "تأمين",
+        unit: "الفصيل 12",
+        status: "active",
+        icon: "doc"
+      },
+      {
+        id: 3,
+        title: "نقطة المراقبة الرئيسية",
+        subtitle: "مراقبة التدفق",
+        type: "مراقبة",
+        unit: "الفصيل 12",
+        status: "active",
+        icon: "users"
+      }
+    ];
+
+    // Messages Mock Data
+    const messagesData = [
+      {
+        id: 101,
+        sender: "نظام الذكاء الاصطناعي الأمني (AI)",
+        time: "منذ دقيقتين",
+        category: "ai",
+        tagText: "تنبيه AI • مستوى المخاطر 72%",
+        tagClass: "tag-ai",
+        plain: "رصد ارتفاع مفاجئ في كثافة الحشود عند بوابة رقم 3. التوصية: تحويل التدفق إلى الممر الشرقي.",
+        cipher: "b0c9804a73962e3986417bbcbd53dc8ed721aa138fe0c797fb69125c1b46bbd51c8c96c4e0110df9a3d594934ed847b790",
+        decrypted: false
+      },
+      {
+        id: 102,
+        sender: "القيادة العليا - غرفة العمليات",
+        time: "منذ 12 دقيقة",
+        category: "orders",
+        tagText: "أمر عمليات رسمي",
+        tagClass: "tag-order",
+        plain: "رفع الجاهزية للدرجة (2) خلال الـ 10 دقائق القادمة لجميع وحدات الفصيل 12.",
+        cipher: "9f82a104c5e811b20d74a1198f32e01c88a77b65c4d3e2f10987654321fedcba9876543210abcdef1122334455667788",
+        decrypted: true
+      },
+      {
+        id: 103,
+        sender: "قائد السرية الميدانية - النقطة 3",
+        time: "منذ 25 دقيقة",
+        category: "encrypted",
+        tagText: "رسالة مشفرة E2E",
+        tagClass: "tag-e2e",
+        plain: "تم تنفيذ تغيير المسار إلى الممر الشرقي بنجاح، والتدفق الآن مستقر تماماً.",
+        cipher: "7a1d4e9b2c8f0356a1e4b7c9d2f5a8b1c4e7d0a3f6b9c2e5d8a1f4b7c0e3d6a9f2b5c8e1d4a7f0b3c6e9d2a5f8b1c4e7",
+        decrypted: false
+      }
+    ];
+
+    let selectedOpId = 1;
+    let storedPlainText = "";
+    let currentFilter = "all";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function loginWithNafath() {
+      showToast("تم التحقق عبر نفاذ • أهلاً القائد عبدالسلام");
+      document.getElementById("bottom-nav").classList.add("visible");
+      navigateTo("home");
+    }
+
+    function logout() {
+      document.getElementById("bottom-nav").classList.remove("visible");
+      navigateTo("login");
+      showToast("تم تسجيل الخروج بأمان");
+    }
+
+    function navigateTo(screenName) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const target = document.getElementById("screen-" + screenName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === screenName);
+      });
+
+      if (screenName === "home") renderHomeOps();
+      if (screenName === "operations") renderFullOps();
+      if (screenName === "messages") renderMessages();
+      window.scrollTo(0, 0);
+    }
+
+    function getOpSvg(type) {
+      if (type === "pin") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+      }
+      if (type === "users") {
+        return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+      }
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+    }
+
+    function renderHomeOps() {
+      const container = document.getElementById("home-recent-ops");
+      container.innerHTML = operationsData.map(op => `
+        <div class="op-item-compact" onclick="openOpDetail(${op.id})">
+          <div>
+            <div class="op-title">${op.title}</div>
+            <div class="op-sub">${op.subtitle}</div>
+          </div>
+          <span class="${op.status === 'active' ? 'badge-active' : 'badge-completed'}">${op.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderFullOps() {
+      const container = document.getElementById("operations-full-list");
+      container.innerHTML = operationsData.map(op => `
+        <div class="op-item-detailed" onclick="openOpDetail(${op.id})">
+          <div class="op-detailed-top">
+            <div class="op-icon-box">${getOpSvg(op.icon)}</div>
+            <span class="${op.status === 'active' ? 'badge-active' : 'badge-completed'}">${op.status}</span>
+          </div>
+          <div class="op-title" style="font-size: 17px;">${op.title}</div>
+          <div class="op-sub">${op.subtitle}</div>
+          <div class="op-detailed-footer">
+            <span class="op-meta-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              ${op.type}
+            </span>
+            <span class="op-meta-tag">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              ${op.unit}
+            </span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openOpDetail(id) {
+      selectedOpId = id;
+      const op = operationsData.find(item => item.id === id);
+      if (!op) return;
+
+      document.getElementById("det-title").textContent = op.title;
+      document.getElementById("det-sub").textContent = op.subtitle;
+      document.getElementById("det-type").textContent = op.type;
+      document.getElementById("det-unit").textContent = op.unit;
+      document.getElementById("det-status").textContent = op.status;
+
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-op-detail").classList.add("active");
+      window.scrollTo(0, 0);
+    }
+
+    function toggleOpStatus() {
+      const op = operationsData.find(item => item.id === selectedOpId);
+      if (!op) return;
+      op.status = op.status === "active" ? "completed" : "active";
+      document.getElementById("det-status").textContent = op.status;
+      showToast("تم تحديث حالة العملية إلى: " + op.status);
+    }
+
+    function sendOpReport() {
+      showToast("تم إرسال التقرير الميداني المشفر بنجاح");
+    }
+
+    // Messages Logic
+    function filterMessages(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const container = document.getElementById("messages-container");
+      const filtered = messagesData.filter(m => {
+        if (currentFilter === "all") return true;
+        return m.category === currentFilter;
+      });
+
+      container.innerHTML = filtered.map(m => `
+        <div class="msg-card">
+          <div class="msg-card-header">
+            <span class="msg-sender">${m.sender}</span>
+            <span class="msg-time">${m.time}</span>
+          </div>
+          <span class="msg-tag ${m.tagClass}">${m.tagText}</span>
+          ${m.decrypted
+            ? `<div class="msg-body">${m.plain}</div>`
+            : `<div class="msg-cipher-preview">${m.cipher}</div>
+               <button class="mini-decrypt-btn" onclick="decryptMsgItem(${m.id})">🔓 فك التشفير</button>`
+          }
+        </div>
+      `).join("");
+    }
+
+    function decryptMsgItem(id) {
+      const msg = messagesData.find(m => m.id === id);
+      if (msg) {
+        msg.decrypted = true;
+        renderMessages();
+        showToast("تم فك تشفير الرسالة محلياً");
+      }
+    }
+
+    // E2E Encryption Demo Logic (Matches video flow)
+    function onE2EInput() {
+      const val = document.getElementById("e2e-input").value.trim();
+      const btn = document.getElementById("e2e-encrypt-btn");
+      if (val.length > 0) {
+        btn.classList.add("ready");
+      } else {
+        btn.classList.remove("ready");
+      }
+    }
+
+    function generateHexCipher(length) {
+      const chars = "0123456789abcdef";
+      let out = "";
+      for (let i = 0; i < length; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function runEncryption() {
+      const inputEl = document.getElementById("e2e-input");
+      const text = inputEl.value.trim();
+      if (!text) {
+        showToast("اكتب رسالة أولاً لتشفيرها");
+        inputEl.focus();
+        return;
+      }
+
+      storedPlainText = text;
+      const cipherText = generateHexCipher(112);
+
+      document.getElementById("e2e-cipher-output").textContent = cipherText;
+      document.getElementById("e2e-server-card").style.display = "block";
+      document.getElementById("e2e-receiver-card").style.display = "block";
+
+      // Reset receiver decryption state
+      const decBtn = document.getElementById("e2e-decrypt-btn");
+      decBtn.innerHTML = `
+        <span>فك التشفير</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+        </svg>
+      `;
+      decBtn.disabled = false;
+      document.getElementById("e2e-decrypted-result").style.display = "none";
+
+      // Scroll smoothly to show Server & Receiver cards
+      setTimeout(() => {
+        document.getElementById("e2e-receiver-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 100);
+    }
+
+    function runDecryption() {
+      const decBtn = document.getElementById("e2e-decrypt-btn");
+      const resultBox = document.getElementById("e2e-decrypted-result");
+
+      decBtn.disabled = true;
+      decBtn.innerHTML = `<span>جاري فك التشفير...</span>`;
+
+      setTimeout(() => {
+        decBtn.innerHTML = `
+          <span>فك التشفير</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+        `;
+        decBtn.disabled = false;
+        resultBox.textContent = storedPlainText;
+        resultBox.style.display = "block";
+      }, 450);
+    }
+
+    // Initial render
+    renderHomeOps();
+  </script>
+</body>
+</html>
